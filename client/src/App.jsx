@@ -1,14 +1,23 @@
 import React from "react";
 import Navbar from "./components/Navbar";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { Toaster } from "react-hot-toast";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
 
 const App = () => {
   return (
     <>
-      <Navbar />
-      <div className="text-primary ">
-        This is my app
-        <input className="input" />
-      </div>
+      <BrowserRouter>
+        <Toaster />
+        <Navbar />
+        <Routes>
+          
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          
+        </Routes>
+      </BrowserRouter>
     </>
   );
 };
